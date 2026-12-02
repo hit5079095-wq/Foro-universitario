@@ -1,6 +1,6 @@
 const CON_AUTOR = { usuario: { select: { nombre: true } } };
 
-module.exports = (prisma) => ({
+export default (prisma) => ({
     async listarPorReporte(reporteId, { skip = 0, take = 10 } = {}) {
         const [total, items] = await prisma.$transaction([
             prisma.comentario.count({ where: { reporteId } }),

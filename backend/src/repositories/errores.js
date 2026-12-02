@@ -12,4 +12,4 @@ const errorNoEncontrado = (message = 'Registro no encontrado') => crearError('P2
 const esDuplicado = (error) => error?.code === 'P2002';
 const esReferenciaInvalida = (error) => error?.code === 'P2003';
 
-module.exports = { errorDuplicado, errorNoEncontrado, esDuplicado, esReferenciaInvalida };
+export { errorDuplicado, errorNoEncontrado, esDuplicado, esReferenciaInvalida };

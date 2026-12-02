@@ -1,11 +1,11 @@
-const { obtenerStore, siguienteId } = require('../../database/memoria/store');
-const { autor, comparar } = require('./comun');
-const { errorNoEncontrado } = require('../errores');
+import { obtenerStore, siguienteId } from '../../database/memoria/store.js';
+import { autor, comparar } from './comun.js';
+import { errorNoEncontrado } from '../errores.js';
 
 const conAutor = (c) => ({ ...c, usuario: autor(c.usuarioId) });
 const porId = (id) => obtenerStore().comentarios.find((c) => c.id === id);
 
-module.exports = {
+export default {
     async listarPorReporte(reporteId, { skip = 0, take = 10 } = {}) {
         const items = obtenerStore().comentarios
             .filter((c) => c.reporteId === reporteId)

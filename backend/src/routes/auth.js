@@ -1,8 +1,8 @@
-const express = require('express');
-const authController = require('../controllers/authController');
-const verificarToken = require('../middlewares/verificarToken');
-const validar = require('../middlewares/validar');
-const esquemas = require('../validators/esquemas');
+import express from 'express';
+import * as authController from '../controllers/authController.js';
+import verificarToken from '../middlewares/verificarToken.js';
+import validar from '../middlewares/validar.js';
+import esquemas from '../validators/esquemas.js';
 
 const router = express.Router();
 
@@ -13,4 +13,4 @@ router.put('/perfil', verificarToken, validar(esquemas.editarPerfil), authContro
 router.put('/password', verificarToken, validar(esquemas.cambiarPassword), authController.cambiarPassword);
 router.get('/mis-reportes', verificarToken, authController.misReportes);
 
-module.exports = router;
+export default router;

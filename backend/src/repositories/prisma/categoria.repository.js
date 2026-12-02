@@ -1,4 +1,4 @@
-module.exports = (prisma) => ({
+export default (prisma) => ({
     listar() {
         return prisma.categoria.findMany({ orderBy: { id: 'asc' } });
     },

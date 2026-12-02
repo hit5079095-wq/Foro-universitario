@@ -1,5 +1,5 @@
-const { obtenerStore, siguienteId } = require('../../database/memoria/store');
-const { errorDuplicado, errorNoEncontrado } = require('../errores');
+import { obtenerStore, siguienteId } from '../../database/memoria/store.js';
+import { errorDuplicado, errorNoEncontrado } from '../errores.js';
 
 const copiar = (c) => ({ id: c.id, nombre: c.nombre });
 
@@ -9,7 +9,7 @@ function buscar(id) {
     return categoria;
 }
 
-module.exports = {
+export default {
     async listar() {
         return [...obtenerStore().categorias].sort((a, b) => a.id - b.id).map(copiar);
     },

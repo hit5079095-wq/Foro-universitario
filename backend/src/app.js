@@ -1,16 +1,19 @@
-require('./config/env');
+import './config/env.js';
 
-const fs = require('fs');
-const path = require('path');
-const express = require('express');
-const cors = require('cors');
-const helmet = require('helmet');
-const { rateLimit } = require('express-rate-limit');
-const swaggerUi = require('swagger-ui-express');
-const swaggerDocument = require('./config/swagger');
-const conexion = require('./database/conexion');
-const rutasApi = require('./routes');
-const manejarErrores = require('./middlewares/manejarErrores');
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import express from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
+import { rateLimit } from 'express-rate-limit';
+import swaggerUi from 'swagger-ui-express';
+import swaggerDocument from './config/swagger.js';
+import * as conexion from './database/conexion.js';
+import rutasApi from './routes/index.js';
+import manejarErrores from './middlewares/manejarErrores.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // Build del frontend (opcional): backend/src -> ../../frontend/dist
 const DIRECTORIO_FRONTEND = path.resolve(__dirname, '..', '..', 'frontend', 'dist');
@@ -94,5 +97,5 @@ function crearApp() {
     return app;
 }
 
-module.exports = crearApp();
-module.exports.crearApp = crearApp;
+export { crearApp };
+export default crearApp();

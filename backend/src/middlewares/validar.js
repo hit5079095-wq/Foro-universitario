@@ -1,4 +1,4 @@
-module.exports = (schema) => (req, res, next) => {
+export default (schema) => (req, res, next) => {
     const resultado = schema.safeParse(req.body);
 
     if (!resultado.success) {

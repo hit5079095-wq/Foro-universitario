@@ -1,4 +1,4 @@
-const { z } = require('zod');
+import { z } from 'zod';
 
 const nombre = z.string({ error: 'El nombre es obligatorio' })
     .trim().min(1, 'El nombre es obligatorio').max(100, 'El nombre no puede superar 100 caracteres');
@@ -18,7 +18,7 @@ const imagenUrl = z.preprocess(
         .nullable().optional()
 );
 
-module.exports = {
+export default {
     registro: z.object({ nombre, correo, password }),
     login: z.object({
         correo,

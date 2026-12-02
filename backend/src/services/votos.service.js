@@ -1,6 +1,6 @@
-const { obtenerRepositorios } = require('../repositories');
-const { esDuplicado } = require('../repositories/errores');
-const ErrorHttp = require('../utils/ErrorHttp');
+import { obtenerRepositorios } from '../repositories/index.js';
+import { esDuplicado } from '../repositories/errores.js';
+import ErrorHttp from '../utils/ErrorHttp.js';
 
 const repos = () => obtenerRepositorios();
 
@@ -23,4 +23,4 @@ async function quitarVoto(reporteId, usuarioId) {
     await repos().voto.eliminar({ reporteId, usuarioId });
 }
 
-module.exports = { votar, quitarVoto };
+export { votar, quitarVoto };

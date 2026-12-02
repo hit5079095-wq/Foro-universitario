@@ -1,4 +1,4 @@
-module.exports = (prisma) => ({
+export default (prisma) => ({
     async obtener() {
         const [totalReportes, porEstado, categorias, totalUsuarios, totalComentarios, recientes] =
             await prisma.$transaction([

@@ -1,7 +1,8 @@
-require('dotenv').config({ path: require('path').join(__dirname, '..', '.env') });
+import dotenv from 'dotenv';
+import bcrypt from 'bcryptjs';
+import { PrismaClient } from '@prisma/client';
 
-const bcrypt = require('bcryptjs');
-const { PrismaClient } = require('@prisma/client');
+dotenv.config({ path: new URL('../.env', import.meta.url) });
 
 // El seed siempre trabaja contra la base de datos real (nunca contra el store en memoria).
 const prisma = new PrismaClient();

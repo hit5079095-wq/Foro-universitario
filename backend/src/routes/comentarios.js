@@ -1,8 +1,8 @@
-const express = require('express');
-const comentariosController = require('../controllers/comentariosController');
-const verificarToken = require('../middlewares/verificarToken');
-const validar = require('../middlewares/validar');
-const esquemas = require('../validators/esquemas');
+import express from 'express';
+import * as comentariosController from '../controllers/comentariosController.js';
+import verificarToken from '../middlewares/verificarToken.js';
+import validar from '../middlewares/validar.js';
+import esquemas from '../validators/esquemas.js';
 
 const router = express.Router();
 
@@ -11,4 +11,4 @@ router.get('/reportes/:id/comentarios', comentariosController.listarPorReporte);
 router.put('/comentarios/:id', verificarToken, validar(esquemas.comentario), comentariosController.editar);
 router.delete('/comentarios/:id', verificarToken, comentariosController.eliminar);
 
-module.exports = router;
+export default router;

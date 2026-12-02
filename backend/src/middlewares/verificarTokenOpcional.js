@@ -1,6 +1,6 @@
-const jwt = require('jsonwebtoken');
+import jwt from 'jsonwebtoken';
 
-module.exports = (req, res, next) => {
+export default (req, res, next) => {
     const authorization = req.get('Authorization');
     const coincidencia = authorization && authorization.match(/^Bearer\s+(\S+)$/i);
     const secreto = process.env.JWT_SECRET;

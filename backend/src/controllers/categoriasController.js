@@ -1,5 +1,5 @@
-const categoriasService = require('../services/categorias.service');
-const { exigirId } = require('../utils/paginacion');
+import * as categoriasService from '../services/categorias.service.js';
+import { exigirId } from '../utils/paginacion.js';
 
 async function listar(req, res) {
     const categorias = await categoriasService.listar();
@@ -23,4 +23,4 @@ async function eliminar(req, res) {
     return res.json({ status: 'success', message: 'Categoría eliminada', data: null });
 }
 
-module.exports = { listar, crear, editar, eliminar };
+export { listar, crear, editar, eliminar };

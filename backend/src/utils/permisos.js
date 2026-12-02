@@ -3,4 +3,4 @@ function esAutorOAdmin(usuarioIdRecurso, usuario) {
     return usuarioIdRecurso === usuario.id || usuario.rol === 'admin';
 }
 
-module.exports = { esAutorOAdmin };
+export { esAutorOAdmin };

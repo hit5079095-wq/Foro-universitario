@@ -1,6 +1,6 @@
-const { obtenerRepositorios } = require('../repositories');
-const ErrorHttp = require('../utils/ErrorHttp');
-const reportesService = require('./reportes.service');
+import { obtenerRepositorios } from '../repositories/index.js';
+import ErrorHttp from '../utils/ErrorHttp.js';
+import * as reportesService from './reportes.service.js';
 
 const repos = () => obtenerRepositorios();
 const noEncontrado = () => new ErrorHttp(404, 'Usuario no encontrado');
@@ -22,4 +22,4 @@ async function cambiarRol(usuarioId, rol, usuarioActual) {
     return repos().usuario.actualizarRol(usuarioId, rol);
 }
 
-module.exports = { listar, listarReportes, cambiarRol };
+export { listar, listarReportes, cambiarRol };

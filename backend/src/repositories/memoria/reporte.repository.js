@@ -1,7 +1,7 @@
-const { obtenerStore, siguienteId } = require('../../database/memoria/store');
-const { autor, comparar, incluye, enriquecerReporte } = require('./comun');
-const { errorNoEncontrado } = require('../errores');
-const { esAutorOAdmin } = require('../../utils/permisos');
+import { obtenerStore, siguienteId } from '../../database/memoria/store.js';
+import { autor, comparar, incluye, enriquecerReporte } from './comun.js';
+import { errorNoEncontrado } from '../errores.js';
+import { esAutorOAdmin } from '../../utils/permisos.js';
 
 const porId = (id) => obtenerStore().reportes.find((r) => r.id === id);
 const tiempo = (fecha) => new Date(fecha).getTime();
@@ -25,7 +25,7 @@ const ORDENES = {
     mas_apoyados: (a, b) => b._count.votos - a._count.votos || recientes(a, b)
 };
 
-module.exports = {
+export default {
     async listar({ filtros = {}, orden = 'recientes', skip = 0, take = 10, usuarioActualId } = {}) {
         const items = obtenerStore().reportes
             .filter((r) => cumpleFiltros(r, filtros))

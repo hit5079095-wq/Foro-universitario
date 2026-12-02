@@ -1,5 +1,5 @@
-const reportesService = require('../services/reportes.service');
-const { exigirId, respuestaPaginada } = require('../utils/paginacion');
+import * as reportesService from '../services/reportes.service.js';
+import { exigirId, respuestaPaginada } from '../utils/paginacion.js';
 
 async function listar(req, res) {
     const resultado = await reportesService.listar(req.query, { usuarioActualId: req.usuario?.id });
@@ -41,4 +41,4 @@ async function historial(req, res) {
     return res.json({ status: 'success', message: 'Historial de estados obtenido', data });
 }
 
-module.exports = { listar, obtener, crear, editar, actualizarEstado, eliminar, historial };
+export { listar, obtener, crear, editar, actualizarEstado, eliminar, historial };

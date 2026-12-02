@@ -1,4 +1,4 @@
-const swaggerJsdoc = require('swagger-jsdoc');
+import swaggerJsdoc from 'swagger-jsdoc';
 
 const respuesta = {
     type: 'object',
@@ -139,7 +139,7 @@ const paths = {
     '/api/usuarios/{id}/reportes': { get: operacion('Listar reportes de un usuario', 'Usuarios', { params: ['id'], query: ['pagina', 'limite'], responses: [200, 400, 404] }) }
 };
 
-module.exports = swaggerJsdoc({
+export default swaggerJsdoc({
     definition: {
         openapi: '3.0.3',
         info: {

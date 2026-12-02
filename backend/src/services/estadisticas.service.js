@@ -1,6 +1,6 @@
-const { obtenerRepositorios } = require('../repositories');
-const { serializarReporte } = require('../utils/serializadores');
-const { ESTADOS_PERMITIDOS } = require('./reportes.service');
+import { obtenerRepositorios } from '../repositories/index.js';
+import { serializarReporte } from '../utils/serializadores.js';
+import { ESTADOS_PERMITIDOS } from './reportes.service.js';
 
 async function obtener() {
     const datos = await obtenerRepositorios().estadisticas.obtener();
@@ -15,4 +15,4 @@ async function obtener() {
     };
 }
 
-module.exports = { obtener };
+export { obtener };

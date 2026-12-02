@@ -1,17 +1,17 @@
-const assert = require('node:assert/strict');
-const test = require('node:test');
-const jwt = require('jsonwebtoken');
-const esquemas = require('../src/validators/esquemas');
-const { obtenerLimite } = require('../src/utils/paginacion');
-const manejarErrores = require('../src/middlewares/manejarErrores');
-const verificarToken = require('../src/middlewares/verificarToken');
-const verificarTokenOpcional = require('../src/middlewares/verificarTokenOpcional');
-const reportesController = require('../src/controllers/reportesController');
-const votosController = require('../src/controllers/votosController');
-const usuariosController = require('../src/controllers/usuariosController');
-const { usarRepositorios, restaurarRepositorios, repositoriosMemoria, crearRepositoriosPrisma } = require('../src/repositories');
-const { reiniciarStore } = require('../src/database/memoria/store');
-const ErrorHttp = require('../src/utils/ErrorHttp');
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import jwt from 'jsonwebtoken';
+import esquemas from '../src/validators/esquemas.js';
+import { obtenerLimite } from '../src/utils/paginacion.js';
+import manejarErrores from '../src/middlewares/manejarErrores.js';
+import verificarToken from '../src/middlewares/verificarToken.js';
+import verificarTokenOpcional from '../src/middlewares/verificarTokenOpcional.js';
+import * as reportesController from '../src/controllers/reportesController.js';
+import * as votosController from '../src/controllers/votosController.js';
+import * as usuariosController from '../src/controllers/usuariosController.js';
+import { usarRepositorios, restaurarRepositorios, repositoriosMemoria, crearRepositoriosPrisma } from '../src/repositories/index.js';
+import { reiniciarStore } from '../src/database/memoria/store.js';
+import ErrorHttp from '../src/utils/ErrorHttp.js';
 
 function crearRespuesta() {
     return {
@@ -533,7 +533,7 @@ test('flujo HTTP completo con repositorios en memoria', async (t) => {
     restaurarRepositorios();
     reiniciarStore();
 
-    const app = require('../src/app');
+    const { default: app } = await import('../src/app.js');
     const servidor = app.listen(0);
     await new Promise((resolve) => servidor.once('listening', resolve));
     t.after(() => {

@@ -1,6 +1,6 @@
-const { obtenerRepositorios } = require('../repositories');
-const { esReferenciaInvalida } = require('../repositories/errores');
-const ErrorHttp = require('../utils/ErrorHttp');
+import { obtenerRepositorios } from '../repositories/index.js';
+import { esReferenciaInvalida } from '../repositories/errores.js';
+import ErrorHttp from '../utils/ErrorHttp.js';
 
 const MENSAJE_DUPLICADA = 'Ya existe una categoría con ese nombre';
 const MENSAJE_CON_REPORTES = 'No se puede eliminar la categoría porque tiene reportes asociados';
@@ -35,4 +35,4 @@ async function eliminar(id) {
     }
 }
 
-module.exports = { listar, crear, editar, eliminar };
+export { listar, crear, editar, eliminar };

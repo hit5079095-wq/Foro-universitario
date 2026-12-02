@@ -1,8 +1,8 @@
-const estadisticasService = require('../services/estadisticas.service');
+import * as estadisticasService from '../services/estadisticas.service.js';
 
 async function obtener(req, res) {
     const data = await estadisticasService.obtener();
     return res.json({ status: 'success', message: 'Estadísticas obtenidas', data });
 }
 
-module.exports = { obtener };
+export { obtener };

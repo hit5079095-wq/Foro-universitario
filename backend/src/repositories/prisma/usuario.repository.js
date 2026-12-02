@@ -1,7 +1,7 @@
 const PUBLICO = { id: true, nombre: true, correo: true, rol: true, creadoEn: true };
 const RESUMEN = { id: true, nombre: true, rol: true, creadoEn: true };
 
-module.exports = (prisma) => ({
+export default (prisma) => ({
     // Incluye passwordHash: solo para autenticación.
     buscarPorCorreo(correo) {
         return prisma.usuario.findUnique({ where: { correo } });

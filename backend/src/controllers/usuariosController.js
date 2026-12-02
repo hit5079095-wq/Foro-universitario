@@ -1,5 +1,5 @@
-const usuariosService = require('../services/usuarios.service');
-const { exigirId, respuestaPaginada } = require('../utils/paginacion');
+import * as usuariosService from '../services/usuarios.service.js';
+import { exigirId, respuestaPaginada } from '../utils/paginacion.js';
 
 async function listar(req, res) {
     const usuarios = await usuariosService.listar();
@@ -18,4 +18,4 @@ async function cambiarRol(req, res) {
     return res.json({ status: 'success', message: 'Rol de usuario actualizado', data: usuario });
 }
 
-module.exports = { listar, listarReportes, cambiarRol };
+export { listar, listarReportes, cambiarRol };

@@ -1,7 +1,7 @@
-const { obtenerStore } = require('../../database/memoria/store');
-const { comparar, enriquecerReporte } = require('./comun');
+import { obtenerStore } from '../../database/memoria/store.js';
+import { comparar, enriquecerReporte } from './comun.js';
 
-module.exports = {
+export default {
     async obtener() {
         const store = obtenerStore();
         const conteoPorEstado = {};

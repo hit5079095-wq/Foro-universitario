@@ -1,4 +1,4 @@
-module.exports = (prisma) => ({
+export default (prisma) => ({
     // Lanza P2002 si el usuario ya votó por el reporte.
     crear({ reporteId, usuarioId }) {
         return prisma.voto.create({

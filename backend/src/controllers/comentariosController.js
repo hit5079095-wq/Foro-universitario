@@ -1,5 +1,5 @@
-const comentariosService = require('../services/comentarios.service');
-const { exigirId, respuestaPaginada } = require('../utils/paginacion');
+import * as comentariosService from '../services/comentarios.service.js';
+import { exigirId, respuestaPaginada } from '../utils/paginacion.js';
 
 async function crear(req, res) {
     const reporteId = exigirId(req.params.id, 'del reporte');
@@ -25,4 +25,4 @@ async function eliminar(req, res) {
     return res.json({ status: 'success', message: 'Comentario eliminado', data: null });
 }
 
-module.exports = { crear, listarPorReporte, editar, eliminar };
+export { crear, listarPorReporte, editar, eliminar };

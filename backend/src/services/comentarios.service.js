@@ -1,7 +1,7 @@
-const { obtenerRepositorios } = require('../repositories');
-const ErrorHttp = require('../utils/ErrorHttp');
-const { obtenerPaginacion } = require('../utils/paginacion');
-const { serializarComentario } = require('../utils/serializadores');
+import { obtenerRepositorios } from '../repositories/index.js';
+import ErrorHttp from '../utils/ErrorHttp.js';
+import { obtenerPaginacion } from '../utils/paginacion.js';
+import { serializarComentario } from '../utils/serializadores.js';
 
 const repos = () => obtenerRepositorios();
 
@@ -48,4 +48,4 @@ async function eliminar(id, usuario) {
     await repos().comentario.eliminar(id);
 }
 
-module.exports = { crear, listarPorReporte, editar, eliminar };
+export { crear, listarPorReporte, editar, eliminar };

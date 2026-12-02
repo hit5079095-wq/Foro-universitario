@@ -1,8 +1,8 @@
-const express = require('express');
-const estadisticasController = require('../controllers/estadisticasController');
+import express from 'express';
+import * as estadisticasController from '../controllers/estadisticasController.js';
 
 const router = express.Router();
 
 router.get('/', estadisticasController.obtener);
 
-module.exports = router;
+export default router;

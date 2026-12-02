@@ -1,6 +1,6 @@
-const ErrorHttp = require('../utils/ErrorHttp');
+import ErrorHttp from '../utils/ErrorHttp.js';
 
-module.exports = (err, req, res, next) => {
+export default (err, req, res, next) => {
     if (res.headersSent) {
         return next(err);
     }

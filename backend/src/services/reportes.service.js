@@ -1,7 +1,7 @@
-const { obtenerRepositorios } = require('../repositories');
-const ErrorHttp = require('../utils/ErrorHttp');
-const { obtenerIdPositivo, obtenerPaginacion } = require('../utils/paginacion');
-const { serializarReporte, serializarComentario, serializarHistorial } = require('../utils/serializadores');
+import { obtenerRepositorios } from '../repositories/index.js';
+import ErrorHttp from '../utils/ErrorHttp.js';
+import { obtenerIdPositivo, obtenerPaginacion } from '../utils/paginacion.js';
+import { serializarReporte, serializarComentario, serializarHistorial } from '../utils/serializadores.js';
 
 const ESTADOS_PERMITIDOS = ['pendiente', 'en_proceso', 'resuelto'];
 const ORDENAMIENTOS = ['recientes', 'antiguos', 'mas_comentados', 'mas_apoyados'];
@@ -139,4 +139,4 @@ async function historial(id) {
     return cambios.map(serializarHistorial);
 }
 
-module.exports = { listar, obtener, crear, editar, actualizarEstado, eliminar, historial, ESTADOS_PERMITIDOS };
+export { listar, obtener, crear, editar, actualizarEstado, eliminar, historial, ESTADOS_PERMITIDOS };

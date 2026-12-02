@@ -1,4 +1,4 @@
-module.exports = (prisma) => ({
+export default (prisma) => ({
     // Del cambio más reciente al más antiguo.
     listarPorReporte(reporteId) {
         return prisma.historialEstado.findMany({

@@ -1,7 +1,7 @@
-const { obtenerStore } = require('../../database/memoria/store');
-const { autor, comparar } = require('./comun');
+import { obtenerStore } from '../../database/memoria/store.js';
+import { autor, comparar } from './comun.js';
 
-module.exports = {
+export default {
     async listarPorReporte(reporteId) {
         return obtenerStore().historialEstados
             .filter((h) => h.reporteId === reporteId)

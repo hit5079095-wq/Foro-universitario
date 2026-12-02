@@ -1,4 +1,4 @@
-module.exports = (req, res, next) => {
+export default (req, res, next) => {
     if (req.usuario?.rol !== 'admin') {
         return res.status(403).json({
             status: 'error',

@@ -1,4 +1,4 @@
-const bcrypt = require('bcryptjs');
+import bcrypt from 'bcryptjs';
 
 // Datos demo para desarrollo local sin base de datos. Se crean al primer uso.
 let hashes = null;
@@ -124,4 +124,4 @@ function siguienteId(entidad) {
     return store.nextId[entidad]++;
 }
 
-module.exports = { obtenerStore, reiniciarStore, siguienteId };
+export { obtenerStore, reiniciarStore, siguienteId };

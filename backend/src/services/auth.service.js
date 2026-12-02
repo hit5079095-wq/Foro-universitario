@@ -1,8 +1,8 @@
-const bcrypt = require('bcryptjs');
-const jwt = require('jsonwebtoken');
-const { obtenerRepositorios } = require('../repositories');
-const { esDuplicado } = require('../repositories/errores');
-const ErrorHttp = require('../utils/ErrorHttp');
+import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
+import { obtenerRepositorios } from '../repositories/index.js';
+import { esDuplicado } from '../repositories/errores.js';
+import ErrorHttp from '../utils/ErrorHttp.js';
 
 const MENSAJE_CREDENCIALES_INVALIDAS = 'Correo o contraseña incorrectos';
 
@@ -86,4 +86,4 @@ async function cambiarPassword(usuarioId, { passwordActual, passwordNueva }) {
     await repos().usuario.actualizarPasswordHash(usuarioId, await bcrypt.hash(passwordNueva, 10));
 }
 
-module.exports = { registrar, iniciarSesion, obtenerPerfil, editarPerfil, cambiarPassword };
+export { registrar, iniciarSesion, obtenerPerfil, editarPerfil, cambiarPassword };

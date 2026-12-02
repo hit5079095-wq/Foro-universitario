@@ -1,10 +1,10 @@
-const express = require('express');
-const reportesController = require('../controllers/reportesController');
-const verificarToken = require('../middlewares/verificarToken');
-const verificarTokenOpcional = require('../middlewares/verificarTokenOpcional');
-const validar = require('../middlewares/validar');
-const esquemas = require('../validators/esquemas');
-const votosController = require('../controllers/votosController');
+import express from 'express';
+import * as reportesController from '../controllers/reportesController.js';
+import verificarToken from '../middlewares/verificarToken.js';
+import verificarTokenOpcional from '../middlewares/verificarTokenOpcional.js';
+import validar from '../middlewares/validar.js';
+import esquemas from '../validators/esquemas.js';
+import * as votosController from '../controllers/votosController.js';
 
 const router = express.Router();
 
@@ -18,4 +18,4 @@ router.put('/:id', verificarToken, validar(esquemas.editarReporte), reportesCont
 router.patch('/:id/estado', verificarToken, validar(esquemas.estado), reportesController.actualizarEstado);
 router.delete('/:id', verificarToken, reportesController.eliminar);
 
-module.exports = router;
+export default router;

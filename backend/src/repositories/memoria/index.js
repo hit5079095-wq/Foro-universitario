@@ -1,10 +1,18 @@
+import categoria from './categoria.repository.js';
+import usuario from './usuario.repository.js';
+import reporte from './reporte.repository.js';
+import comentario from './comentario.repository.js';
+import voto from './voto.repository.js';
+import historialEstado from './historialEstado.repository.js';
+import estadisticas from './estadisticas.repository.js';
+
 // Repositorios en memoria con las mismas interfaces que los de Prisma.
-module.exports = {
-    categoria: require('./categoria.repository'),
-    usuario: require('./usuario.repository'),
-    reporte: require('./reporte.repository'),
-    comentario: require('./comentario.repository'),
-    voto: require('./voto.repository'),
-    historialEstado: require('./historialEstado.repository'),
-    estadisticas: require('./estadisticas.repository')
+export default {
+    categoria,
+    usuario,
+    reporte,
+    comentario,
+    voto,
+    historialEstado,
+    estadisticas
 };

@@ -1,4 +1,4 @@
-const { esAutorOAdmin } = require('../../utils/permisos');
+import { esAutorOAdmin } from '../../utils/permisos.js';
 
 const ORDENES = {
     recientes: [{ creadoEn: 'desc' }, { id: 'desc' }],
@@ -32,7 +32,7 @@ function construirWhere({ categoriaId, usuarioId, estado, ubicacion, q } = {}) {
     };
 }
 
-module.exports = (prisma) => ({
+export default (prisma) => ({
     async listar({ filtros = {}, orden = 'recientes', skip = 0, take = 10, usuarioActualId } = {}) {
         const where = construirWhere(filtros);
         const [total, items] = await prisma.$transaction([
@@ -114,4 +114,4 @@ module.exports = (prisma) => ({
     }
 });
 
-module.exports.ORDENES = ORDENES;
+export { ORDENES };

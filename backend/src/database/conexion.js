@@ -1,4 +1,4 @@
-const { obtenerPrismaClient } = require('./prismaClient');
+import { obtenerPrismaClient } from './prismaClient.js';
 
 // "prisma" cuando hay conexión real; "memoria" usa los datos demo del store en memoria.
 let modo = 'memoria';
@@ -44,4 +44,4 @@ function obtenerPrisma() {
     return prisma;
 }
 
-module.exports = { conectar, desconectar, ping, obtenerModo, obtenerPrisma };
+export { conectar, desconectar, ping, obtenerModo, obtenerPrisma };

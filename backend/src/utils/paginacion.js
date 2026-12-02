@@ -1,4 +1,4 @@
-const ErrorHttp = require('./ErrorHttp');
+import ErrorHttp from './ErrorHttp.js';
 
 const MENSAJE_PAGINACION_INVALIDA = 'La página y el límite deben ser enteros positivos y estar dentro del rango permitido';
 
@@ -51,4 +51,4 @@ function respuestaPaginada(message, { total, pagina, limite }, data) {
     };
 }
 
-module.exports = { obtenerIdPositivo, obtenerLimite, errorIdInvalido, exigirId, obtenerPaginacion, respuestaPaginada };
+export { obtenerIdPositivo, obtenerLimite, errorIdInvalido, exigirId, obtenerPaginacion, respuestaPaginada };

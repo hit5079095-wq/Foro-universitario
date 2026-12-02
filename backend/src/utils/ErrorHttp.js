@@ -8,4 +8,4 @@ class ErrorHttp extends Error {
     }
 }
 
-module.exports = ErrorHttp;
+export default ErrorHttp;

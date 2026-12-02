@@ -1,6 +1,6 @@
-const { obtenerStore, siguienteId } = require('../../database/memoria/store');
-const { comparar } = require('./comun');
-const { errorDuplicado, errorNoEncontrado } = require('../errores');
+import { obtenerStore, siguienteId } from '../../database/memoria/store.js';
+import { comparar } from './comun.js';
+import { errorDuplicado, errorNoEncontrado } from '../errores.js';
 
 const publico = (u) => ({ id: u.id, nombre: u.nombre, correo: u.correo, rol: u.rol, creadoEn: u.creadoEn });
 const resumen = (u) => ({ id: u.id, nombre: u.nombre, rol: u.rol, creadoEn: u.creadoEn });
@@ -13,7 +13,7 @@ function exigir(id) {
     return usuario;
 }
 
-module.exports = {
+export default {
     async buscarPorCorreo(correo) {
         const usuario = obtenerStore().usuarios.find((u) => u.correo.toLowerCase() === correo.toLowerCase());
         return usuario ? { ...usuario } : null;

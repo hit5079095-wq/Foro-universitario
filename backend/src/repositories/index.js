@@ -1,6 +1,6 @@
-const conexion = require('../database/conexion');
-const repositoriosMemoria = require('./memoria');
-const crearRepositoriosPrisma = require('./prisma');
+import * as conexion from '../database/conexion.js';
+import repositoriosMemoria from './memoria/index.js';
+import crearRepositoriosPrisma from './prisma/index.js';
 
 let repositoriosPrisma = null;
 let clientePrisma = null;
@@ -30,4 +30,4 @@ function restaurarRepositorios() {
     sustitutos = null;
 }
 
-module.exports = { obtenerRepositorios, usarRepositorios, restaurarRepositorios, repositoriosMemoria, crearRepositoriosPrisma };
+export { obtenerRepositorios, usarRepositorios, restaurarRepositorios, repositoriosMemoria, crearRepositoriosPrisma };

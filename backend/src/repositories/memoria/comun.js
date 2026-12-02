@@ -1,4 +1,4 @@
-const { obtenerStore } = require('../../database/memoria/store');
+import { obtenerStore } from '../../database/memoria/store.js';
 
 const USUARIO_DESCONOCIDO = { nombre: 'Usuario' };
 
@@ -33,4 +33,4 @@ function enriquecerReporte(reporte, usuarioActualId) {
     };
 }
 
-module.exports = { autor, comparar, incluye, enriquecerReporte };
+export { autor, comparar, incluye, enriquecerReporte };

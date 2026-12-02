@@ -1,5 +1,5 @@
-const votosService = require('../services/votos.service');
-const { exigirId } = require('../utils/paginacion');
+import * as votosService from '../services/votos.service.js';
+import { exigirId } from '../utils/paginacion.js';
 
 async function crear(req, res) {
     const reporteId = exigirId(req.params.id, 'del reporte');
@@ -13,4 +13,4 @@ async function eliminar(req, res) {
     return res.json({ status: 'success', message: 'Voto eliminado', data: null });
 }
 
-module.exports = { crear, eliminar };
+export { crear, eliminar };

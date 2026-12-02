@@ -1,8 +1,9 @@
-require('dotenv').config({ path: require('path').join(__dirname, '.env') });
+import dotenv from 'dotenv';
+import { defineConfig } from 'prisma/config';
 
-const { defineConfig } = require('prisma/config');
+dotenv.config({ path: new URL('./.env', import.meta.url) });
 
-module.exports = defineConfig({
+export default defineConfig({
     schema: 'prisma/schema.prisma',
     migrations: {
         seed: 'node prisma/seed.js'

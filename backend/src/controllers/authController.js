@@ -1,6 +1,6 @@
-const authService = require('../services/auth.service');
-const reportesService = require('../services/reportes.service');
-const { respuestaPaginada } = require('../utils/paginacion');
+import * as authService from '../services/auth.service.js';
+import * as reportesService from '../services/reportes.service.js';
+import { respuestaPaginada } from '../utils/paginacion.js';
 
 async function registro(req, res) {
     const usuario = await authService.registrar(req.body || {});
@@ -43,4 +43,4 @@ async function misReportes(req, res) {
     return res.json(respuestaPaginada('Reportes obtenidos', resultado, resultado.items));
 }
 
-module.exports = { registro, login, perfil, editarPerfil, cambiarPassword, misReportes };
+export { registro, login, perfil, editarPerfil, cambiarPassword, misReportes };

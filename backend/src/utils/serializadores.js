@@ -49,4 +49,4 @@ function serializarHistorial(cambio) {
     };
 }
 
-module.exports = { serializarReporte, serializarComentario, serializarHistorial };
+export { serializarReporte, serializarComentario, serializarHistorial };

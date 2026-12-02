@@ -1,9 +1,9 @@
-const express = require('express');
-const categoriasController = require('../controllers/categoriasController');
-const verificarToken = require('../middlewares/verificarToken');
-const soloAdmin = require('../middlewares/soloAdmin');
-const validar = require('../middlewares/validar');
-const esquemas = require('../validators/esquemas');
+import express from 'express';
+import * as categoriasController from '../controllers/categoriasController.js';
+import verificarToken from '../middlewares/verificarToken.js';
+import soloAdmin from '../middlewares/soloAdmin.js';
+import validar from '../middlewares/validar.js';
+import esquemas from '../validators/esquemas.js';
 
 const router = express.Router();
 
@@ -12,4 +12,4 @@ router.post('/', verificarToken, soloAdmin, validar(esquemas.categoria), categor
 router.put('/:id', verificarToken, soloAdmin, validar(esquemas.categoria), categoriasController.editar);
 router.delete('/:id', verificarToken, soloAdmin, categoriasController.eliminar);
 
-module.exports = router;
+export default router;

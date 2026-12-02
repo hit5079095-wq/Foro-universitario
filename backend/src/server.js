@@ -1,7 +1,7 @@
-require('./config/env');
+import './config/env.js';
 
-const app = require('./app');
-const conexion = require('./database/conexion');
+import app from './app.js';
+import * as conexion from './database/conexion.js';
 
 const PORT = process.env.PORT || 3000;
 

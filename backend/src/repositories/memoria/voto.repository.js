@@ -1,7 +1,7 @@
-const { obtenerStore, siguienteId } = require('../../database/memoria/store');
-const { errorDuplicado } = require('../errores');
+import { obtenerStore, siguienteId } from '../../database/memoria/store.js';
+import { errorDuplicado } from '../errores.js';
 
-module.exports = {
+export default {
     async crear({ reporteId, usuarioId }) {
         const store = obtenerStore();
         if (store.votos.some((v) => v.reporteId === reporteId && v.usuarioId === usuarioId)) {
