@@ -1,38 +1,49 @@
-import { useCallback, useRef, useState } from 'react';
-import { listarReportes } from '../api/reportes.js';
+import { useEffect, useState } from 'react';
+import { listarMisReportes, listarReportes } from '../api/reportes.js';
+import { useAuth } from '../context/AuthContext.jsx';
+import { useForo } from '../context/ForoContext.jsx';
 
 /**
- * loadReports del original. Los filtros viven en refs para que cada llamada lea
- * el valor vigente en ese instante (como las variables globales del script), y en
- * estado para poder pintar el botón/pastilla activos.
+ * Carga un listado de reportes y lo vuelve a pedir cuando cambian las dependencias,
+ * la sesión (estado yaVote) o la versión global de reportes del ForoContext.
+ * Descarta respuestas de peticiones anteriores que lleguen tarde.
  *
  * lista.tipo: 'inicial' | 'cargando' | 'ok' | 'error' | 'conexion'
  */
-export function useReportes() {
+function useListado(pedir, dependencias) {
+  const { token } = useAuth();
+  const { versionReportes } = useForo();
   const [lista, setLista] = useState({ tipo: 'inicial' });
-  const [filtros, setFiltros] = useState({ orden: 'mas_apoyados', categoriaId: '', estado: '' });
-  const filtrosRef = useRef({ orden: 'mas_apoyados', categoriaId: '', estado: '', q: '' });
 
-  const loadReports = useCallback(async () => {
-    setLista({ tipo: 'cargando' });
-    try {
-      const { json } = await listarReportes(filtrosRef.current);
-      if (json.status === 'success') {
-        setLista({ tipo: 'ok', reportes: json.data || [] });
-      } else {
-        setLista({ tipo: 'error', mensaje: json.message || 'Error al obtener reportes' });
-      }
-    } catch (err) {
-      console.error('Error cargando reportes:', err);
-      setLista({ tipo: 'conexion' });
-    }
-  }, []);
+  useEffect(() => {
+    let vigente = true;
+    setLista((l) => (l.tipo === 'inicial' ? l : { tipo: 'cargando' }));
 
-  // Actualiza un filtro (orden, categoriaId, estado o q). No recarga por sí solo.
-  const setFiltro = useCallback((clave, valor) => {
-    filtrosRef.current = { ...filtrosRef.current, [clave]: valor };
-    if (clave !== 'q') setFiltros((f) => ({ ...f, [clave]: valor }));
-  }, []);
+    pedir()
+      .then(({ json }) => {
+        if (!vigente) return;
+        if (json.status === 'success') setLista({ tipo: 'ok', reportes: json.data || [] });
+        else setLista({ tipo: 'error', mensaje: json.message || 'Error al obtener reportes' });
+      })
+      .catch((err) => {
+        if (!vigente) return;
+        console.error('Error cargando reportes:', err);
+        setLista({ tipo: 'conexion' });
+      });
 
-  return { lista, filtros, setFiltro, loadReports };
+    return () => {
+      vigente = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [...dependencias, token, versionReportes]);
+
+  return lista;
+}
+
+export function useReportes({ q, categoriaId, estado, orden }) {
+  return useListado(() => listarReportes({ q, categoriaId, estado, orden }), [q, categoriaId, estado, orden]);
+}
+
+export function useMisReportes() {
+  return useListado(() => listarMisReportes(), []);
 }

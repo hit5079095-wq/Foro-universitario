@@ -23,3 +23,5 @@ export const cambiarEstado = (id, estado) =>
 
 export const agregarComentario = (id, contenido) =>
   peticion(`/api/reportes/${id}/comentarios`, { method: 'POST', body: { contenido } });
+
+export const listarMisReportes = () => peticion('/api/auth/mis-reportes?limite=50');

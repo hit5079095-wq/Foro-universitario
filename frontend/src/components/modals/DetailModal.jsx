@@ -1,19 +1,30 @@
 import { useState } from 'react';
+import { useParams } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext.jsx';
+import { useForo } from '../../context/ForoContext.jsx';
 import { useToast } from '../../hooks/useToast.jsx';
-import { obtenerToken } from '../../api/cliente.js';
+import { useAbrirModal, useCerrarModal } from '../../hooks/useModalRuta.js';
+import { useDetalleReporte } from '../../hooks/useDetalleReporte.js';
 import { agregarComentario } from '../../api/reportes.js';
 import { formatDate, getStatusBadge } from '../../utils/formato.js';
 
-// MODAL: DETALLES DE INCONFORMIDAD & COMENTARIOS
-export default function DetailModal({ detalleHook, onRequiereAuth, onComentado }) {
+// MODAL: DETALLES DE INCONFORMIDAD & COMENTARIOS (ruta /reportes/:id)
+export default function DetailModal() {
+  const { id: reporteId } = useParams();
+  const { token } = useAuth();
+  const { recargarReportes } = useForo();
   const showToast = useToast();
-  const { abierto, detalle, reporteIdRef, openReportDetails, cerrar } = detalleHook;
+  const cerrar = useCerrarModal();
+  const abrirModal = useAbrirModal();
+  const { detalle, recargar } = useDetalleReporte(reporteId);
   const [comentario, setComentario] = useState('');
+
+  const puedeComentar = Boolean(token);
+  const r = detalle.reporte;
 
   async function handleAddComment(e) {
     e.preventDefault();
-    const reporteId = reporteIdRef.current;
-    if (!obtenerToken() || !reporteId) return;
+    if (!token) return;
 
     const contenido = comentario.trim();
     if (!contenido) return;
@@ -23,8 +34,8 @@ export default function DetailModal({ detalleHook, onRequiereAuth, onComentado }
       if (json.status === 'success') {
         setComentario('');
         showToast('Comentario agregado', 'success');
-        openReportDetails(reporteId); // recarga comentarios
-        onComentado(); // actualiza el contador del listado
+        recargar(); // recarga comentarios
+        recargarReportes(); // actualiza el contador del listado
       } else {
         showToast(json.message || 'Error al comentar', 'error');
       }
@@ -34,13 +45,13 @@ export default function DetailModal({ detalleHook, onRequiereAuth, onComentado }
   }
 
   return (
-    <div id="detailModal" className={`fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop${abierto ? '' : ' hidden'}`}>
+    <div id="detailModal" className="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop">
       <div className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden border border-slate-200 animate-in fade-in zoom-in-95 duration-200">
 
         {/* Detail Header */}
         <div className="p-5 border-b border-slate-200 flex items-start justify-between gap-4 bg-slate-50">
           <div id="detailHeader">
-            <Cabecera reporte={detalle.reporte} />
+            <Cabecera estado={detalle.estado} reporte={r} />
           </div>
           <button id="closeDetailModal" onClick={cerrar} className="text-slate-400 hover:text-slate-700 text-lg p-1">
             <i className="fa-solid fa-xmark"></i>
@@ -48,74 +59,78 @@ export default function DetailModal({ detalleHook, onRequiereAuth, onComentado }
         </div>
 
         {/* Detail Body (Scrollable) */}
-        <div className="p-6 overflow-y-auto space-y-6 flex-1">
+        {detalle.estado === 'ok' && (
+          <div className="p-6 overflow-y-auto space-y-6 flex-1">
 
-          {/* Description */}
-          <div>
-            <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Descripción del problema</h4>
-            <p id="detailDescription" className="text-sm text-slate-800 leading-relaxed whitespace-pre-wrap">{detalle.descripcion}</p>
-          </div>
-
-          {/* Optional Image */}
-          <div id="detailImageContainer" className={detalle.imagenUrl ? undefined : 'hidden'}>
-            <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Foto de evidencia</h4>
-            <img id="detailImage" src={detalle.imagenUrl || undefined} alt="Evidencia" className="max-h-72 w-full object-cover rounded-xl border border-slate-200" />
-          </div>
-
-          {/* Status Change History */}
-          <div id="detailHistoryContainer">
-            <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Historial de Seguimiento Institucional</h4>
-            <div id="detailHistoryList" className="space-y-2 text-xs">
-              <Historial historial={detalle.historial} />
-            </div>
-          </div>
-
-          {/* Comments Section */}
-          <div className="pt-4 border-t border-slate-200">
-            <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider mb-3 flex items-center gap-2">
-              <i className="fa-solid fa-comments text-iush-teal"></i>
-              <span>Comentarios de la Comunidad (<span id="detailCommentsCount">{detalle.conteo}</span>)</span>
-            </h4>
-
-            <div id="detailCommentsList" className="space-y-3 mb-4">
-              <Comentarios comentarios={detalle.comentarios} />
+            {/* Description */}
+            <div>
+              <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Descripción del problema</h4>
+              <p id="detailDescription" className="text-sm text-slate-800 leading-relaxed whitespace-pre-wrap">{r.descripcion}</p>
             </div>
 
-            {/* Add Comment Form */}
-            <form id="formAddComment" onSubmit={handleAddComment} className="space-y-2">
-              <div id="commentAuthPrompt" className={`${detalle.puedeComentar ? 'hidden ' : ''}text-xs text-amber-700 bg-amber-50 p-2.5 rounded-lg border border-amber-200`}>
-                Debes <button type="button" onClick={onRequiereAuth} className="font-bold underline">iniciar sesión</button> para comentar.
+            {/* Optional Image */}
+            <div id="detailImageContainer" className={r.imagenUrl ? undefined : 'hidden'}>
+              <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Foto de evidencia</h4>
+              <img id="detailImage" src={r.imagenUrl || undefined} alt="Evidencia" className="max-h-72 w-full object-cover rounded-xl border border-slate-200" />
+            </div>
+
+            {/* Status Change History */}
+            <div id="detailHistoryContainer">
+              <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Historial de Seguimiento Institucional</h4>
+              <div id="detailHistoryList" className="space-y-2 text-xs">
+                <Historial historial={detalle.historial} />
               </div>
-              <div id="commentInputArea" className={detalle.puedeComentar ? undefined : 'hidden'}>
-                <textarea
-                  id="commentText"
-                  rows={2}
-                  required
-                  maxLength={500}
-                  placeholder="Escribe un comentario constructivo o aporta más detalles sobre esta inconformidad..."
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs focus:ring-2 focus:ring-iush-teal focus:outline-none"
-                  value={comentario}
-                  onChange={(e) => setComentario(e.target.value)}
-                ></textarea>
-                <div className="flex justify-end">
-                  <button type="submit" className="bg-iush-navy hover:bg-slate-900 text-white font-semibold text-xs px-4 py-2 rounded-lg transition-colors flex items-center gap-1.5">
-                    <i className="fa-solid fa-reply"></i>
-                    <span>Comentar</span>
-                  </button>
+            </div>
+
+            {/* Comments Section */}
+            <div className="pt-4 border-t border-slate-200">
+              <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider mb-3 flex items-center gap-2">
+                <i className="fa-solid fa-comments text-iush-teal"></i>
+                <span>Comentarios de la Comunidad (<span id="detailCommentsCount">{detalle.comentarios.length}</span>)</span>
+              </h4>
+
+              <div id="detailCommentsList" className="space-y-3 mb-4">
+                <Comentarios comentarios={detalle.comentarios} />
+              </div>
+
+              {/* Add Comment Form */}
+              <form id="formAddComment" onSubmit={handleAddComment} className="space-y-2">
+                <div id="commentAuthPrompt" className={`${puedeComentar ? 'hidden ' : ''}text-xs text-amber-700 bg-amber-50 p-2.5 rounded-lg border border-amber-200`}>
+                  Debes <button type="button" onClick={() => abrirModal('/login')} className="font-bold underline">iniciar sesión</button> para comentar.
                 </div>
-              </div>
-            </form>
+                <div id="commentInputArea" className={puedeComentar ? undefined : 'hidden'}>
+                  <textarea
+                    id="commentText"
+                    rows={2}
+                    required
+                    maxLength={500}
+                    placeholder="Escribe un comentario constructivo o aporta más detalles sobre esta inconformidad..."
+                    className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs focus:ring-2 focus:ring-iush-teal focus:outline-none"
+                    value={comentario}
+                    onChange={(e) => setComentario(e.target.value)}
+                  ></textarea>
+                  <div className="flex justify-end">
+                    <button type="submit" className="bg-iush-navy hover:bg-slate-900 text-white font-semibold text-xs px-4 py-2 rounded-lg transition-colors flex items-center gap-1.5">
+                      <i className="fa-solid fa-reply"></i>
+                      <span>Comentar</span>
+                    </button>
+                  </div>
+                </div>
+              </form>
+
+            </div>
 
           </div>
-
-        </div>
+        )}
 
       </div>
     </div>
   );
 }
 
-function Cabecera({ reporte: r }) {
+function Cabecera({ estado, reporte: r }) {
+  if (estado === 'no_encontrado') return <span className="text-sm text-slate-600">No se encontró esta inconformidad.</span>;
+  if (estado === 'error') return <span className="text-sm text-rose-600">No se pudo cargar la inconformidad.</span>;
   if (!r) return <span className="text-xs text-slate-400">Cargando detalles...</span>;
   const status = getStatusBadge(r.estado);
   return (

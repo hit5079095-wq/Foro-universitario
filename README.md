@@ -2,8 +2,8 @@
 
 Plataforma para registrar y dar seguimiento a reportes de problemas del campus. El repositorio está dividido en dos proyectos:
 
-- **`backend/`**: API REST con Node.js, Express 5, Prisma 6 y PostgreSQL (Supabase). Autenticación JWT, roles estudiante/administrador, categorías, reportes, votos, comentarios, historial de estados, estadísticas y documentación Swagger.
-- **`frontend/`**: interfaz en React 18 + Vite 5 + Tailwind CSS 3.
+- **`backend/`**: API REST con Node.js (ES Modules), Express 5, Prisma 6 y PostgreSQL (Supabase). Autenticación JWT, roles estudiante/administrador, categorías, reportes, votos, comentarios, historial de estados, estadísticas y documentación Swagger.
+- **`frontend/`**: interfaz en React 18 + React Router 7 + Vite 5 + Tailwind CSS 3.
 
 ## Estructura
 
@@ -29,11 +29,23 @@ backend/
 frontend/
   src/
     api/               clientes de la API
-    context/           sesión (AuthContext)
-    hooks/             lógica de datos y UI
-    components/        layout, reportes, sidebar, modales y toast
+    context/           sesión (AuthContext) y datos compartidos (ForoContext)
+    hooks/             lógica de datos, filtros en la URL y navegación de modales
+    pages/             páginas: feed, perfil y 404
+    components/        layout, reportes, sidebar, modales, rutas protegidas y toast
     utils/             formato de fechas y estados
 ```
+
+Rutas del frontend (React Router). Los modales tienen URL propia; al abrirlos desde la app la página de fondo se conserva y el botón Atrás los cierra:
+
+| Ruta | Muestra |
+| --- | --- |
+| `/` | Feed. Filtros en la URL: `?q=`, `categoria=`, `estado=`, `orden=` |
+| `/reportes/:id` | Modal de detalle y comentarios |
+| `/reportes/nuevo` | Modal para publicar (requiere sesión) |
+| `/login`, `/registro` | Modal de acceso |
+| `/perfil` | Datos del usuario y sus reportes (requiere sesión) |
+| `*` | Página 404 |
 
 Flujo de una petición: `routes → middlewares → controllers → services → repositories → Prisma / memoria`. Si no hay `DATABASE_URL` o PostgreSQL no responde, el backend usa automáticamente los repositorios en memoria con datos de demostración (admin `admin@foro.com` / `ADMIN_PASSWORD` o `Admin1234`; estudiantes `ana@foro.com`, `luis@foro.com`, `sofia@foro.com` / `Estudiante123`).
 

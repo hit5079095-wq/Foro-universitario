@@ -1,20 +1,26 @@
 import { useState } from 'react';
+import { useForo } from '../../context/ForoContext.jsx';
 import { useToast } from '../../hooks/useToast.jsx';
+import { useAbrirModal, useCerrarModal } from '../../hooks/useModalRuta.js';
 import { obtenerToken } from '../../api/cliente.js';
 import { crearReporte } from '../../api/reportes.js';
 
 const CAMPO = 'w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-2 focus:ring-iush-teal focus:outline-none';
 const VACIO = { titulo: '', categoriaId: '', ubicacion: '', descripcion: '', imagenUrl: '' };
 
-// MODAL: NUEVA INCONFORMIDAD. `apertura` cambia en cada openNewReportModal y
-// remonta el formulario, lo que equivale a formNewReport.reset() + ocultar el error.
-export default function NewReportModal({ abierto, apertura, categorias, onCerrar, onRequiereAuth, onPublicado }) {
+// MODAL: NUEVA INCONFORMIDAD (ruta protegida /reportes/nuevo). Se monta al abrirse,
+// así el formulario siempre empieza vacío.
+export default function NewReportModal() {
+  const { categorias, refrescarTodo } = useForo();
+  const cerrar = useCerrarModal();
+  const abrirModal = useAbrirModal();
+
   return (
-    <div id="newReportModal" className={`fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop${abierto ? '' : ' hidden'}`}>
+    <div id="newReportModal" className="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop">
       <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200 animate-in fade-in zoom-in-95 duration-200">
 
         <div className="bg-gradient-to-r from-iush-navy to-iush-teal p-6 text-white relative">
-          <button id="closeReportModal" onClick={onCerrar} className="absolute right-4 top-4 text-slate-300 hover:text-white text-lg">
+          <button id="closeReportModal" onClick={cerrar} className="absolute right-4 top-4 text-slate-300 hover:text-white text-lg">
             <i className="fa-solid fa-xmark"></i>
           </button>
           <span className="text-[10px] font-bold tracking-widest text-sky-200 uppercase">Salazar y Herrera</span>
@@ -23,11 +29,10 @@ export default function NewReportModal({ abierto, apertura, categorias, onCerrar
         </div>
 
         <FormularioReporte
-          key={apertura}
           categorias={categorias}
-          onCerrar={onCerrar}
-          onRequiereAuth={onRequiereAuth}
-          onPublicado={onPublicado}
+          onCerrar={cerrar}
+          onRequiereAuth={() => abrirModal('/login')}
+          onPublicado={refrescarTodo}
         />
       </div>
     </div>

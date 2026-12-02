@@ -1,54 +1,59 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { obtenerHistorial, obtenerReporte } from '../api/reportes.js';
-import { obtenerToken } from '../api/cliente.js';
+import { useAuth } from '../context/AuthContext.jsx';
 
-/**
- * openReportDetails del original. Al abrir se muestran "Cargando..." en cabecera y
- * comentarios; descripción, imagen, historial y contador conservan el valor previo
- * hasta que llega la respuesta (igual que al manipular el DOM).
- */
-export function useDetalleReporte() {
-  const [abierto, setAbierto] = useState(false);
-  const [detalle, setDetalle] = useState({
-    reporte: null, // null => "Cargando detalles..."
-    descripcion: '',
-    imagenUrl: '',
-    historial: null, // null => vacío (aún no cargado nunca)
-    comentarios: [], // null => "Cargando comentarios..."
-    conteo: 0,
-    puedeComentar: false, // se evalúa al abrir, como el original
-  });
-  const reporteIdRef = useRef(null);
+const INICIAL = {
+  estado: 'cargando', // 'cargando' | 'ok' | 'no_encontrado' | 'error'
+  reporte: null,
+  historial: [],
+  comentarios: null, // null => "Cargando comentarios..."
+};
 
-  const openReportDetails = useCallback(async (reporteId) => {
-    reporteIdRef.current = reporteId;
-    setAbierto(true);
-    setDetalle((d) => ({ ...d, reporte: null, comentarios: null, puedeComentar: Boolean(obtenerToken()) }));
+// Carga el detalle (reporte + historial) del id de la URL. `recargar` lo vuelve a pedir
+// sin mostrar de nuevo el estado de carga (p. ej. tras comentar).
+export function useDetalleReporte(reporteId) {
+  const { token } = useAuth();
+  const [detalle, setDetalle] = useState(INICIAL);
+  const [version, setVersion] = useState(0);
 
-    try {
-      const [reportRes, histRes] = await Promise.all([obtenerReporte(reporteId), obtenerHistorial(reporteId)]);
-      const reportJson = reportRes.json;
-      const histJson = histRes.json;
+  useEffect(() => {
+    setDetalle(INICIAL);
+  }, [reporteId]);
 
-      if (reportJson.status === 'success' && reportJson.data) {
-        const r = reportJson.data;
-        const comentarios = r.comentarios || [];
-        setDetalle((d) => ({
-          ...d,
-          reporte: r,
-          descripcion: r.descripcion,
-          imagenUrl: r.imagenUrl || '',
-          historial: histJson.status === 'success' && histJson.data && histJson.data.length > 0 ? histJson.data : [],
-          comentarios,
-          conteo: comentarios.length,
-        }));
-      }
-    } catch (err) {
-      console.error('Error abriendo detalles:', err);
-    }
-  }, []);
+  useEffect(() => {
+    let vigente = true;
 
-  const cerrar = useCallback(() => setAbierto(false), []);
+    Promise.all([obtenerReporte(reporteId), obtenerHistorial(reporteId)])
+      .then(([reportRes, histRes]) => {
+        if (!vigente) return;
+        const reportJson = reportRes.json;
+        const histJson = histRes.json;
 
-  return { abierto, detalle, reporteIdRef, openReportDetails, cerrar };
+        if (reportJson.status === 'success' && reportJson.data) {
+          const r = reportJson.data;
+          setDetalle({
+            estado: 'ok',
+            reporte: r,
+            historial: histJson.status === 'success' && Array.isArray(histJson.data) ? histJson.data : [],
+            comentarios: r.comentarios || [],
+          });
+        } else {
+          const noEncontrado = reportRes.status === 404 || reportRes.status === 400;
+          setDetalle({ ...INICIAL, estado: noEncontrado ? 'no_encontrado' : 'error' });
+        }
+      })
+      .catch((err) => {
+        if (!vigente) return;
+        console.error('Error abriendo detalles:', err);
+        setDetalle({ ...INICIAL, estado: 'error' });
+      });
+
+    return () => {
+      vigente = false;
+    };
+  }, [reporteId, token, version]);
+
+  const recargar = useCallback(() => setVersion((v) => v + 1), []);
+
+  return { detalle, recargar };
 }

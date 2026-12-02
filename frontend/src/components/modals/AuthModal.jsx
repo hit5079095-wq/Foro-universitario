@@ -1,18 +1,38 @@
 import { useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useToast } from '../../hooks/useToast.jsx';
+import { useCerrarModal } from '../../hooks/useModalRuta.js';
 import { iniciarSesion, registrarUsuario } from '../../api/auth.js';
 
 const TAB_ACTIVA = 'flex-1 py-3 text-center border-b-2 border-iush-teal text-iush-navy bg-white font-bold';
 const TAB_INACTIVA = 'flex-1 py-3 text-center border-b-2 border-transparent text-slate-500 hover:text-slate-800 font-medium';
 const INPUT = 'w-full bg-slate-50 border border-slate-200 rounded-lg pl-9 pr-3 py-2 text-xs focus:ring-2 focus:ring-iush-teal focus:outline-none';
 
-// MODAL: AUTENTICACIÓN (LOGIN / REGISTRO). Se mantiene montado (como el original con
-// la clase `hidden`), así los campos conservan su valor entre aperturas.
-export default function AuthModal({ modal }) {
+// MODAL: AUTENTICACIÓN. Rutas /login y /registro; ambas comparten esta instancia
+// (ruta layout en App.jsx), así los campos se conservan al cambiar de pestaña.
+export default function AuthModal() {
   const { saveSession } = useAuth();
   const showToast = useToast();
-  const { abierto, tab, error, setError, cerrar, mostrarTab } = modal;
+  const location = useLocation();
+  const navigate = useNavigate();
+  const cerrar = useCerrarModal();
+  const [error, setError] = useState(null);
+
+  const tab = location.pathname === '/registro' ? 'registro' : 'login';
+
+  // Cambia de pestaña sin añadir entradas al historial y conservando fondo y destino.
+  function mostrarTab(nuevaTab) {
+    setError(null);
+    if (nuevaTab !== tab) navigate(nuevaTab === 'registro' ? '/registro' : '/login', { replace: true, state: location.state });
+  }
+
+  // Tras autenticarse: vuelve a la ruta protegida que pidió el login, o cierra el modal.
+  function terminar() {
+    const from = location.state?.from;
+    if (from) navigate(from, { replace: true, state: from.state });
+    else cerrar();
+  }
 
   const [login, setLogin] = useState({ correo: '', password: '' });
   const [registro, setRegistro] = useState({ nombre: '', correo: '', password: '' });
@@ -29,7 +49,7 @@ export default function AuthModal({ modal }) {
       const { json } = await iniciarSesion(correo, password);
       if (json.status === 'success' && json.data?.token) {
         saveSession(json.data.token, json.data.usuario);
-        cerrar();
+        terminar();
         showToast(`¡Bienvenido, ${json.data.usuario.nombre}!`, 'success');
       } else {
         setError(json.message || 'Credenciales incorrectas');
@@ -53,7 +73,7 @@ export default function AuthModal({ modal }) {
         const { json: loginJson } = await iniciarSesion(correo, password);
         if (loginJson.status === 'success' && loginJson.data?.token) {
           saveSession(loginJson.data.token, loginJson.data.usuario);
-          cerrar();
+          terminar();
           showToast('Cuenta creada e iniciada exitosamente', 'success');
         } else {
           mostrarTab('login');
@@ -71,7 +91,7 @@ export default function AuthModal({ modal }) {
   const esLogin = tab === 'login';
 
   return (
-    <div id="authModal" className={`fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop${abierto ? '' : ' hidden'}`}>
+    <div id="authModal" className="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop">
       <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200 animate-in fade-in zoom-in-95 duration-200">
 
         {/* Modal Header */}
