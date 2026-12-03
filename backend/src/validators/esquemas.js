@@ -62,6 +62,30 @@ export default {
             .min(1, 'El comentario debe tener entre 1 y 500 caracteres')
             .max(500, 'El comentario debe tener entre 1 y 500 caracteres')
     }),
+    activo: z.object({
+        activo: z.boolean({ error: 'El campo activo debe ser verdadero o falso' })
+    }),
+    anuncio: z.object({
+        titulo: z.string({ error: 'El título es obligatorio' }).trim()
+            .min(3, 'El título debe tener entre 3 y 120 caracteres')
+            .max(120, 'El título debe tener entre 3 y 120 caracteres'),
+        contenido: z.string({ error: 'El contenido es obligatorio' }).trim()
+            .min(5, 'El contenido debe tener entre 5 y 1000 caracteres')
+            .max(1000, 'El contenido debe tener entre 5 y 1000 caracteres'),
+        tipo: z.enum(['info', 'aviso', 'urgente'], { error: 'El tipo debe ser info, aviso o urgente' }).default('info'),
+        // Vacío o ausente = anuncio global.
+        categoriaId: z.preprocess(
+            (valor) => valor === '' || valor === undefined ? null : valor,
+            z.coerce.number({ error: 'El sector debe ser un número entero positivo' })
+                .int('El sector debe ser un número entero positivo')
+                .positive('El sector debe ser un número entero positivo')
+                .nullable()
+        ),
+        expiraEn: z.preprocess(
+            (valor) => valor === '' || valor === undefined ? null : valor,
+            z.coerce.date({ error: 'La fecha de expiración no es válida' }).nullable()
+        )
+    }),
     estado: z.object({
         estado: z.enum(['pendiente', 'en_proceso', 'resuelto'], {
             error: 'El estado debe ser pendiente, en_proceso o resuelto'

@@ -29,10 +29,10 @@ function crearDatosDemo() {
             { id: 8, nombre: 'Seguridad del campus' }
         ],
         usuarios: [
-            { id: 1, nombre: 'Administrador Demo', correo: 'admin@foro.com', passwordHash: admin, rol: 'admin', creadoEn: new Date('2026-01-01T08:00:00Z') },
-            { id: 2, nombre: 'Ana Demo', correo: 'ana@foro.com', passwordHash: estudiante, rol: 'estudiante', creadoEn: new Date('2026-01-02T08:00:00Z') },
-            { id: 3, nombre: 'Luis Demo', correo: 'luis@foro.com', passwordHash: estudiante, rol: 'estudiante', creadoEn: new Date('2026-01-03T08:00:00Z') },
-            { id: 4, nombre: 'Sofía Demo', correo: 'sofia@foro.com', passwordHash: estudiante, rol: 'estudiante', creadoEn: new Date('2026-01-04T08:00:00Z') }
+            { id: 1, nombre: 'Administrador Demo', correo: 'admin@foro.com', passwordHash: admin, rol: 'admin', activo: true, ultimoAcceso: null, creadoEn: new Date('2026-01-01T08:00:00Z') },
+            { id: 2, nombre: 'Ana Demo', correo: 'ana@foro.com', passwordHash: estudiante, rol: 'estudiante', activo: true, ultimoAcceso: null, creadoEn: new Date('2026-01-02T08:00:00Z') },
+            { id: 3, nombre: 'Luis Demo', correo: 'luis@foro.com', passwordHash: estudiante, rol: 'estudiante', activo: true, ultimoAcceso: null, creadoEn: new Date('2026-01-03T08:00:00Z') },
+            { id: 4, nombre: 'Sofía Demo', correo: 'sofia@foro.com', passwordHash: estudiante, rol: 'estudiante', activo: true, ultimoAcceso: null, creadoEn: new Date('2026-01-04T08:00:00Z') }
         ],
         reportes: [
             {
@@ -97,7 +97,9 @@ function crearDatosDemo() {
             { id: 1, reporteId: 1, usuarioId: 1, estadoAnterior: 'pendiente', estadoNuevo: 'en_proceso', creadoEn: new Date('2026-01-05T10:00:00Z') },
             { id: 2, reporteId: 2, usuarioId: 1, estadoAnterior: 'en_proceso', estadoNuevo: 'resuelto', creadoEn: new Date('2026-01-06T12:00:00Z') }
         ],
+        anuncios: [],
         nextId: {
+            anuncio: 1,
             categoria: 9,
             usuario: 5,
             reporte: 5,

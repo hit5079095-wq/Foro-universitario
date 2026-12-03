@@ -1,4 +1,5 @@
 import jwt from 'jsonwebtoken';
+import { registrarActividad } from '../utils/actividad.js';
 
 export default (req, res, next) => {
     const authorization = req.get('Authorization');
@@ -23,6 +24,7 @@ export default (req, res, next) => {
                 nombre: payload.nombre,
                 rol: payload.rol === 'admin' ? 'admin' : 'estudiante'
             };
+            registrarActividad(req.usuario.id);
         }
     } catch (error) {
         if (!(error instanceof jwt.JsonWebTokenError)) {

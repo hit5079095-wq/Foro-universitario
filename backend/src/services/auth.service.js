@@ -3,6 +3,7 @@ import jwt from 'jsonwebtoken';
 import { obtenerRepositorios } from '../repositories/index.js';
 import { esDuplicado } from '../repositories/errores.js';
 import ErrorHttp from '../utils/ErrorHttp.js';
+import { registrarActividad } from '../utils/actividad.js';
 
 const MENSAJE_CREDENCIALES_INVALIDAS = 'Correo o contraseña incorrectos';
 
@@ -40,6 +41,10 @@ async function iniciarSesion({ correo, password } = {}) {
     if (!usuario || !(await bcrypt.compare(password, usuario.passwordHash))) {
         throw new ErrorHttp(401, MENSAJE_CREDENCIALES_INVALIDAS);
     }
+    // Solo tras validar la contraseña, para no revelar qué correos existen.
+    if (usuario.activo === false) {
+        throw new ErrorHttp(403, 'Tu cuenta está suspendida. Contacta a un administrador.');
+    }
 
     const jwtSecret = process.env.JWT_SECRET;
     if (typeof jwtSecret !== 'string' || !jwtSecret.trim()) {
@@ -52,6 +57,8 @@ async function iniciarSesion({ correo, password } = {}) {
         jwtSecret,
         { expiresIn: process.env.JWT_EXPIRES_IN || '2h' }
     );
+
+    registrarActividad(usuario.id);
 
     return {
         token,

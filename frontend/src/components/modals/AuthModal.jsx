@@ -27,10 +27,12 @@ export default function AuthModal() {
     if (nuevaTab !== tab) navigate(nuevaTab === 'registro' ? '/registro' : '/login', { replace: true, state: location.state });
   }
 
-  // Tras autenticarse: vuelve a la ruta protegida que pidió el login, o cierra el modal.
-  function terminar() {
+  // Tras autenticarse: vuelve a la ruta protegida que pidió el login; si no hay,
+  // los administradores van a su panel y el resto simplemente cierra el modal.
+  function terminar(usuario) {
     const from = location.state?.from;
     if (from) navigate(from, { replace: true, state: from.state });
+    else if (usuario?.rol === 'admin') navigate('/admin', { replace: true });
     else cerrar();
   }
 
@@ -49,7 +51,7 @@ export default function AuthModal() {
       const { json } = await iniciarSesion(correo, password);
       if (json.status === 'success' && json.data?.token) {
         saveSession(json.data.token, json.data.usuario);
-        terminar();
+        terminar(json.data.usuario);
         showToast(`¡Bienvenido, ${json.data.usuario.nombre}!`, 'success');
       } else {
         setError(json.message || 'Credenciales incorrectas');
@@ -73,7 +75,7 @@ export default function AuthModal() {
         const { json: loginJson } = await iniciarSesion(correo, password);
         if (loginJson.status === 'success' && loginJson.data?.token) {
           saveSession(loginJson.data.token, loginJson.data.usuario);
-          terminar();
+          terminar(loginJson.data.usuario);
           showToast('Cuenta creada e iniciada exitosamente', 'success');
         } else {
           mostrarTab('login');

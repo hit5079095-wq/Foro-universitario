@@ -1,4 +1,5 @@
 import jwt from 'jsonwebtoken';
+import { registrarActividad } from '../utils/actividad.js';
 
 export default (req, res, next) => {
     const secreto = process.env.JWT_SECRET;
@@ -39,6 +40,7 @@ export default (req, res, next) => {
             nombre: payload.nombre,
             rol: payload.rol === 'admin' ? 'admin' : 'estudiante'
         };
+        registrarActividad(req.usuario.id);
         return next();
     } catch (error) {
         if (error instanceof jwt.TokenExpiredError) {

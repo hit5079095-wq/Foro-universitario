@@ -12,6 +12,7 @@ model Categoria {
   id       Int       @id @default(autoincrement())
   nombre   String
   reportes Reporte[]
+  anuncios Anuncio[]
 
   @@unique([nombre], map: "categorias_nombre_unique")
   @@map("categorias")
@@ -24,11 +25,17 @@ model Usuario {
   passwordHash     String            @map("password_hash")
   rol              String            @default("estudiante")
   creadoEn         DateTime          @default(now()) @map("creado_en")
+  // false = cuenta suspendida (no puede iniciar sesión).
+  activo           Boolean           @default(true)
+  // Última actividad autenticada; base de las métricas de usuarios activos.
+  ultimoAcceso     DateTime?         @map("ultimo_acceso")
   reportes         Reporte[]
   comentarios      Comentario[]
   votos            Voto[]
   historialEstados HistorialEstado[]
+  anuncios         Anuncio[]
 
+  @@index([ultimoAcceso], map: "usuarios_ultimo_acceso_idx")
   @@map("usuarios")
 }
 
@@ -97,4 +104,23 @@ model HistorialEstado {
   @@index([reporteId, creadoEn], map: "historial_estados_reporte_id_creado_en_idx")
   @@index([usuarioId], map: "historial_estados_usuario_id_idx")
   @@map("historial_estados")
+}
+
+// Anuncios del panel de administración. categoriaId null = anuncio global; con valor = solo ese sector.
+model Anuncio {
+  id          Int        @id @default(autoincrement())
+  titulo      String
+  contenido   String
+  // Valores permitidos: info, aviso, urgente.
+  tipo        String     @default("info")
+  categoriaId Int?       @map("categoria_id")
+  autorId     Int        @map("autor_id")
+  activo      Boolean    @default(true)
+  creadoEn    DateTime   @default(now()) @map("creado_en")
+  expiraEn    DateTime?  @map("expira_en")
+  categoria   Categoria? @relation(fields: [categoriaId], references: [id], onDelete: Cascade)
+  autor       Usuario    @relation(fields: [autorId], references: [id], onDelete: Cascade)
+
+  @@index([activo, categoriaId], map: "anuncios_activo_categoria_id_idx")
+  @@map("anuncios")
 }

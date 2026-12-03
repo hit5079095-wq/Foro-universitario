@@ -12,6 +12,16 @@ export default function AuthControl() {
   if (autenticado) {
     return (
       <div className="flex items-center gap-2 pl-2 border-l border-slate-200">
+        {user.rol === 'admin' && (
+          <Link
+            to="/admin"
+            className="hidden sm:flex items-center gap-1.5 text-xs font-semibold text-iush-purple border border-purple-200 bg-purple-50 hover:bg-purple-100 px-3 py-1.5 rounded-full transition-colors"
+            title="Panel de administración"
+          >
+            <i className="fa-solid fa-shield-halved"></i>
+            <span>Panel</span>
+          </Link>
+        )}
         <Link to="/perfil" className="flex items-center gap-2 group" title="Ver mi perfil">
           <div className="w-8 h-8 rounded-full bg-iush-navy text-white flex items-center justify-center font-bold text-xs uppercase">
             {user.nombre.charAt(0)}

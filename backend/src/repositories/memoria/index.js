@@ -5,6 +5,8 @@ import comentario from './comentario.repository.js';
 import voto from './voto.repository.js';
 import historialEstado from './historialEstado.repository.js';
 import estadisticas from './estadisticas.repository.js';
+import anuncio from './anuncio.repository.js';
+import metricas from './metricas.repository.js';
 
 // Repositorios en memoria con las mismas interfaces que los de Prisma.
 export default {
@@ -14,5 +16,7 @@ export default {
     comentario,
     voto,
     historialEstado,
-    estadisticas
+    estadisticas,
+    anuncio,
+    metricas
 };

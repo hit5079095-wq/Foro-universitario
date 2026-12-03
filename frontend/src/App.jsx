@@ -7,6 +7,13 @@ import NotFoundPage from './pages/NotFoundPage.jsx';
 import AuthModal from './components/modals/AuthModal.jsx';
 import NewReportModal from './components/modals/NewReportModal.jsx';
 import DetailModal from './components/modals/DetailModal.jsx';
+import RequireAdmin from './components/routing/RequireAdmin.jsx';
+import AdminLayout from './pages/admin/AdminLayout.jsx';
+import AdminResumenPage from './pages/admin/AdminResumenPage.jsx';
+import AdminMetricasPage from './pages/admin/AdminMetricasPage.jsx';
+import AdminUsuariosPage from './pages/admin/AdminUsuariosPage.jsx';
+import AdminReportesPage from './pages/admin/AdminReportesPage.jsx';
+import AdminAnunciosPage from './pages/admin/AdminAnunciosPage.jsx';
 
 /**
  * Rutas con "modales con URL":
@@ -35,6 +42,23 @@ export default function App() {
               </RequireAuth>
             }
           />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+
+        {/* Panel de administración: página aparte, con su propio layout */}
+        <Route
+          path="admin"
+          element={
+            <RequireAdmin>
+              <AdminLayout />
+            </RequireAdmin>
+          }
+        >
+          <Route index element={<AdminResumenPage />} />
+          <Route path="metricas" element={<AdminMetricasPage />} />
+          <Route path="usuarios" element={<AdminUsuariosPage />} />
+          <Route path="reportes" element={<AdminReportesPage />} />
+          <Route path="anuncios" element={<AdminAnunciosPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

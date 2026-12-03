@@ -35,3 +35,22 @@ export function getStatusBadge(estado) {
       return { label: 'Pendiente', icon: 'fa-regular fa-clock', class: 'bg-slate-100 text-slate-600 border border-slate-200' };
   }
 }
+
+// Fecha y hora completas (panel de administración).
+export function formatFechaHora(dateStr) {
+  if (!dateStr) return '—';
+  const date = new Date(dateStr);
+  if (isNaN(date.getTime())) return '—';
+  return date.toLocaleString('es-CO', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+}
+
+// Número con separador de miles en español.
+export const formatNumero = (n) => (typeof n === 'number' ? n.toLocaleString('es-CO') : '--');
+
+// Horas -> texto legible ("5 h", "2,5 días").
+export function formatDuracion(horas) {
+  if (horas === null || horas === undefined) return 'Sin datos';
+  if (horas < 1) return `${Math.round(horas * 60)} min`;
+  if (horas < 48) return `${horas.toLocaleString('es-CO', { maximumFractionDigits: 1 })} h`;
+  return `${(horas / 24).toLocaleString('es-CO', { maximumFractionDigits: 1 })} días`;
+}
